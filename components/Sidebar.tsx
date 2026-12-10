@@ -90,6 +90,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, isLoggedIn, userRole
             {/* Navigation - Scrollable area */}
             <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
                 <div className="space-y-1">
+                    <NavItem item={{ name: 'Player Planner', path: '/planner', icon: '🗓️', isSpecial: true }} />
                     <NavItem item={{ name: t('inicio'), path: '/home', icon: '🏠' }} />
                     <NavItem item={{ name: t('ranking'), path: '/ranking', icon: '📊' }} />
                     <NavItem item={{ name: t('eventos'), path: '/eventos', icon: '📅' }} />

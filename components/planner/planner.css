@@ -1,0 +1,99 @@
+/* Player Planner — Swiss-Chilean Tactical Ticket Aesthetic */
+
+.planner-shell {
+  --pp-bg: #f7f5f0;
+  --pp-surface: #ffffff;
+  --pp-surface-alt: #efece4;
+  --pp-border: #e2ddd2;
+  --pp-border-strong: #cbc4b5;
+  --pp-ink: #141518;
+  --pp-muted: #5e626c;
+  --pp-accent: #e84c22;
+  --pp-accent-hover: #cf3d16;
+  --pp-accent-soft: rgba(232, 76, 34, 0.11);
+  --pp-emerald: #12805c;
+  --pp-emerald-soft: rgba(18, 128, 92, 0.12);
+  --pp-amber: #b45309;
+  --pp-amber-soft: rgba(217, 119, 6, 0.12);
+  --pp-danger: #c81e1e;
+  --pp-danger-soft: rgba(200, 30, 30, 0.1);
+  --pp-shadow: 0 2px 10px rgba(20, 21, 24, 0.05);
+
+  background-color: var(--pp-bg);
+  color: var(--pp-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+  min-height: 100vh;
+}
+
+.planner-shell.planner-dark {
+  --pp-bg: #0f1115;
+  --pp-surface: #181b22;
+  --pp-surface-alt: #21252f;
+  --pp-border: #2a2f3c;
+  --pp-border-strong: #3a4152;
+  --pp-ink: #f3f1ec;
+  --pp-muted: #9ca3b4;
+  --pp-accent: #ff6338;
+  --pp-accent-hover: #ff7a54;
+  --pp-accent-soft: rgba(255, 99, 56, 0.16);
+  --pp-emerald: #26b888;
+  --pp-emerald-soft: rgba(38, 184, 136, 0.16);
+  --pp-amber: #f59e0b;
+  --pp-amber-soft: rgba(245, 158, 11, 0.15);
+  --pp-danger: #f87171;
+  --pp-danger-soft: rgba(248, 113, 113, 0.14);
+  --pp-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark;
+}
+
+.planner-shell h1,
+.planner-shell h2,
+.planner-shell h3,
+.planner-shell h4,
+.planner-display {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.planner-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.planner-card {
+  background-color: var(--pp-surface);
+  border: 1px solid var(--pp-border);
+  box-shadow: var(--pp-shadow);
+}
+
+.planner-tap {
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.planner-tap:active {
+  transform: scale(0.98);
+}
+
+@keyframes plannerFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.planner-animate-in {
+  animation: plannerFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle ticket perforation divider */
+.planner-ticket-divider {
+  border-top: 1.5px dashed var(--pp-border-strong);
+}

@@ -73,6 +73,7 @@ const ContentCreatorApplicationPage = lazy(() => import('./pages/ContentCreatorA
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const SubscriptionPage = lazy(() => import('./pages/SubscriptionPage'));
 const UniverseSelectionPage = lazy(() => import('./pages/UniverseSelectionPage'));
+const PlayerPlannerPage = lazy(() => import('./pages/PlayerPlannerPage'));
 import type { TournamentResult, CommunityEvent, PlayerProfile, TournamentParseResult, Team } from './types';
 import OnboardingModal from './components/OnboardingModal';
 import ClaimResultsModal from './components/ClaimResultsModal';
@@ -120,7 +121,8 @@ const AppContent: React.FC = () => {
   }, [location.pathname, navigate]);
 
   // Auth/Loading UI
-  const isExcludedPath = location.pathname === '/' || location.pathname === '/home';
+  const isPlannerRoute = location.pathname.startsWith('/planner');
+  const isExcludedPath = location.pathname === '/' || location.pathname === '/home' || isPlannerRoute;
   if (isAuthLoading && !isExcludedPath) {
     return (
       <div className="bg-slate-900 min-h-screen flex flex-col items-center justify-center text-white p-4">
@@ -198,6 +200,25 @@ const AppContent: React.FC = () => {
     lorcana: 'theme-lorcana', star_wars: 'theme-star_wars', yugioh: 'theme-yugioh',
     flesh_blood: 'theme-flesh_blood', digimon: 'theme-digimon', alpha_clash: 'theme-alpha_clash'
   }[currentGame] || 'theme-mtg';
+
+  if (isPlannerRoute) {
+    return (
+      <>
+        <Toaster position="top-center" richColors />
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center bg-[#f7f5f0] text-[#141518]">
+              <div className="w-10 h-10 border-4 border-[#e84c22] border-t-transparent rounded-full animate-spin" />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/planner/*" element={<PlayerPlannerPage />} />
+          </Routes>
+        </Suspense>
+      </>
+    );
+  }
 
   return (
     <div className={`text-slate-200 min-h-screen flex flex-col lg:flex-row relative isolate ${themeClass}`}>
