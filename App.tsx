@@ -80,6 +80,7 @@ import ClaimResultsModal from './components/ClaimResultsModal';
 import { GameProvider, useGame } from './context/GameContext';
 import CookieConsent from './components/CookieConsent';
 import ChatAssistant from './components/ChatAssistant';
+import { getPageTitleForPath } from './utils/pageTitles';
 
 const AppContent: React.FC = () => {
   const { currentGame } = useGame();
@@ -119,6 +120,11 @@ const AppContent: React.FC = () => {
       navigate('/home', { replace: true });
     }
   }, [location.pathname, navigate]);
+
+  // Update browser tab title on route changes
+  useEffect(() => {
+    document.title = `${getPageTitleForPath(location.pathname)} | ThePlayer.cl`;
+  }, [location.pathname]);
 
   // Auth/Loading UI
   const isPlannerRoute = location.pathname.startsWith('/planner');

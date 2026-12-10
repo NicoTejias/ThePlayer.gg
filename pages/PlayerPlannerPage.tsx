@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -60,6 +60,26 @@ const PlayerPlannerPage: React.FC = () => {
 
   const showOnboarding =
     persona === 'player' && (!state.player.onboardingCompleted || editingOnboarding);
+
+  useEffect(() => {
+    let sectionTitle = 'Player Planner';
+    if (persona === 'store') {
+      sectionTitle = 'Panel Tienda - Player Planner';
+    } else if (persona === 'admin') {
+      sectionTitle = 'Panel Admin - Player Planner';
+    } else if (showOnboarding) {
+      sectionTitle = 'Configurar Semana - Player Planner';
+    } else if (playerTab === 'semana') {
+      sectionTitle = 'Mi Semana - Player Planner';
+    } else if (playerTab === 'ofertas') {
+      sectionTitle = 'Ofertas - Player Planner';
+    } else if (playerTab === 'alertas') {
+      sectionTitle = 'Alertas - Player Planner';
+    } else if (playerTab === 'perfil') {
+      sectionTitle = 'Mi Perfil - Player Planner';
+    }
+    document.title = `${sectionTitle} | ThePlayer.cl`;
+  }, [persona, playerTab, showOnboarding]);
 
   const comunaInfo = getComunaById(state.player.comuna);
 

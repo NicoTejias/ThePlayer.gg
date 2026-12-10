@@ -9,8 +9,8 @@ interface SEOProps {
 const SEO = ({ title, description, keywords }: SEOProps) => {
     useEffect(() => {
         // Actualizar Título
-        const baseTitle = 'ThePlayer.gg - Ranking Oficial de TCG en Chile';
-        document.title = title ? `${title} | ThePlayer.gg` : baseTitle;
+        const baseTitle = 'Inicio | ThePlayer.cl';
+        document.title = title ? `${title} | ThePlayer.cl` : baseTitle;
 
         // Actualizar Meta Description
         if (description) {
@@ -31,7 +31,7 @@ const SEO = ({ title, description, keywords }: SEOProps) => {
         // Actualizar OG Title
         const ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) {
-            ogTitle.setAttribute('content', title ? `${title} | ThePlayer.gg` : 'ThePlayer.gg');
+            ogTitle.setAttribute('content', title ? `${title} | ThePlayer.cl` : 'ThePlayer.cl');
         }
     }, [title, description, keywords]);
 
